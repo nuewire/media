@@ -3,6 +3,7 @@
 return [
     'title' => 'Media',
     'subtitle' => 'Kelola album, unggahan media, Archive, dan revision history.',
+    'install' => 'Tabel Album belum tersedia. Jalankan php artisan nuewire:media:install --migrate.',
     'actions' => [
         'create' => 'Buat Album', 'save' => 'Simpan', 'cancel' => 'Batal', 'edit' => 'Ubah',
         'archive' => 'Arsipkan', 'restore' => 'Pulihkan', 'permanent_delete' => 'Hapus Permanen',

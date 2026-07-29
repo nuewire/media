@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Keep the Album manager page available when the album tables have not been migrated.
+- Show `php artisan nuewire:media:install --migrate` instead of exposing a database exception.
+
 ## 1.0.0 - 2026-07-29
 
 - Added album and media-file management.

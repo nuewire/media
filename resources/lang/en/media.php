@@ -3,6 +3,7 @@
 return [
     'title' => 'Media',
     'subtitle' => 'Manage albums, media uploads, Archive, and revision history.',
+    'install' => 'The Album tables are not available. Run php artisan nuewire:media:install --migrate.',
     'actions' => [
         'create' => 'Create Album', 'save' => 'Save', 'cancel' => 'Cancel', 'edit' => 'Edit',
         'archive' => 'Archive', 'restore' => 'Restore', 'permanent_delete' => 'Delete Permanently',

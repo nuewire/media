@@ -7,6 +7,7 @@ namespace Nuewire\Media\Livewire;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Validation\Rule;
 use Livewire\Component;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
@@ -314,28 +315,36 @@ final class AlbumManager extends Component
 
     public function render()
     {
-        $query = Album::query()->withCount('files')->withSum('files', 'file_size');
-        if ($this->filter === 'archive') { $query->onlyTrashed(); }
-        elseif ($this->filter === 'all') { $query->withTrashed(); }
-        elseif ($this->filter === 'inactive') { $query->where('is_aktif', false); }
-        else { $query->where('is_aktif', true); }
-        $search = trim($this->search);
-        if ($search !== '') {
-            $query->where(static function (Builder $builder) use ($search): void {
-                $builder->where('nama', 'like', '%'.$search.'%')->orWhere('slug', 'like', '%'.$search.'%')->orWhere('keterangan', 'like', '%'.$search.'%');
-            });
-        }
-
+        $ready = $this->tablesReady();
+        $albums = null;
         $selectedFiles = collect();
         $selectedAlbumArchived = false;
-        if ($this->selectedAlbumId !== null) {
-            $selected = Album::withTrashed()->find($this->selectedAlbumId);
-            $selectedAlbumArchived = (bool) $selected?->trashed();
-            $selectedFiles = AlbumFile::query()->where('album_id', $this->selectedAlbumId)->orderBy('id')->get();
+
+        if ($ready) {
+            $query = Album::query()->withCount('files')->withSum('files', 'file_size');
+            if ($this->filter === 'archive') { $query->onlyTrashed(); }
+            elseif ($this->filter === 'all') { $query->withTrashed(); }
+            elseif ($this->filter === 'inactive') { $query->where('is_aktif', false); }
+            else { $query->where('is_aktif', true); }
+            $search = trim($this->search);
+            if ($search !== '') {
+                $query->where(static function (Builder $builder) use ($search): void {
+                    $builder->where('nama', 'like', '%'.$search.'%')->orWhere('slug', 'like', '%'.$search.'%')->orWhere('keterangan', 'like', '%'.$search.'%');
+                });
+            }
+
+            $albums = $query->orderByDesc('tanggal_kegiatan')->orderByDesc('id')->paginate(max(1, (int) config('nuewire.media.per_page', 12)));
+
+            if ($this->selectedAlbumId !== null) {
+                $selected = Album::withTrashed()->find($this->selectedAlbumId);
+                $selectedAlbumArchived = (bool) $selected?->trashed();
+                $selectedFiles = AlbumFile::query()->where('album_id', $this->selectedAlbumId)->orderBy('id')->get();
+            }
         }
 
         return view('nuewire-media::livewire.album-manager', [
-            'albums' => $query->orderByDesc('tanggal_kegiatan')->orderByDesc('id')->paginate(max(1, (int) config('nuewire.media.per_page', 12))),
+            'ready' => $ready,
+            'albums' => $albums,
             'selectedFiles' => $selectedFiles,
             'selectedAlbumArchived' => $selectedAlbumArchived,
             'localeOptions' => $this->localeOptions(),
@@ -349,6 +358,21 @@ final class AlbumManager extends Component
             'canDownload' => $this->canDo('media.files.download'),
             'canDeleteFile' => $this->canDo('media.files.delete'),
         ]);
+    }
+
+    private function tablesReady(): bool
+    {
+        try {
+            foreach ([new Album(), new AlbumFile()] as $model) {
+                if (! Schema::connection($model->getConnectionName())->hasTable($model->getTable())) {
+                    return false;
+                }
+            }
+
+            return true;
+        } catch (Throwable) {
+            return false;
+        }
     }
 
     private function resetEditor(): void

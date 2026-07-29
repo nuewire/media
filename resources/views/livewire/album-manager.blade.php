@@ -9,15 +9,18 @@
 <div class="nwm">
 <style>
 .nwm{--b:#d8dee8;--bg:#fff;--muted:#667085;--text:#172033;--primary:#2563eb;--danger:#b42318;color:var(--text)}
-.dark .nwm{--b:#334155;--bg:#0f172a;--muted:#94a3b8;--text:#e5e7eb}.nwm__panel,.nwm__dialog{background:var(--bg);border:1px solid var(--b);border-radius:14px;padding:18px}.nwm__head,.nwm__toolbar,.nwm__actions,.nwm__meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.nwm__head{justify-content:space-between;margin-bottom:16px}.nwm__toolbar{margin-bottom:12px}.nwm__input,.nwm__select,.nwm__textarea{border:1px solid var(--b);background:var(--bg);color:var(--text);border-radius:9px;padding:9px 11px}.nwm__input{min-width:220px}.nwm__textarea{width:100%;min-height:120px}.nwm__button{border:1px solid var(--b);background:var(--bg);color:var(--text);border-radius:9px;padding:8px 11px;cursor:pointer}.nwm__button.primary{background:var(--primary);border-color:var(--primary);color:white}.nwm__button.danger{color:var(--danger)}.nwm__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}.nwm__card{border:1px solid var(--b);border-radius:12px;padding:14px;background:var(--bg)}.nwm__muted{color:var(--muted);font-size:.9rem}.nwm__badge{display:inline-flex;border-radius:999px;padding:3px 8px;font-size:.78rem;border:1px solid var(--b)}.nwm__badge.active{color:#067647}.nwm__badge.archive,.nwm__badge.inactive{color:#b54708}.nwm__modal{position:fixed;inset:0;background:rgba(2,6,23,.64);display:grid;place-items:center;padding:20px;z-index:80}.nwm__dialog{width:min(900px,100%);max-height:90vh;overflow:auto}.nwm__field{display:grid;gap:6px;margin-bottom:13px}.nwm__files{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}.nwm__file{border:1px solid var(--b);border-radius:12px;padding:12px}.nwm__preview{height:120px;display:grid;place-items:center;border-radius:9px;background:rgba(148,163,184,.12);font-size:2rem;margin-bottom:10px}.nwm__alert{padding:10px 12px;border-radius:9px;margin-bottom:12px}.nwm__alert.ok{background:#ecfdf3;color:#067647}.nwm__alert.error{background:#fef3f2;color:#b42318}.nwm__history{width:100%;border-collapse:collapse}.nwm__history th,.nwm__history td{border-bottom:1px solid var(--b);padding:9px;text-align:left;vertical-align:top}.nwm__pagination{margin-top:14px}@media(max-width:700px){.nwm__input,.nwm__select{width:100%;min-width:0}.nwm__toolbar>*{flex:1 1 100%}}
+.dark .nwm{--b:#334155;--bg:#0f172a;--muted:#94a3b8;--text:#e5e7eb}.nwm__panel,.nwm__dialog{background:var(--bg);border:1px solid var(--b);border-radius:14px;padding:18px}.nwm__head,.nwm__toolbar,.nwm__actions,.nwm__meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.nwm__head{justify-content:space-between;margin-bottom:16px}.nwm__toolbar{margin-bottom:12px}.nwm__input,.nwm__select,.nwm__textarea{border:1px solid var(--b);background:var(--bg);color:var(--text);border-radius:9px;padding:9px 11px}.nwm__input{min-width:220px}.nwm__textarea{width:100%;min-height:120px}.nwm__button{border:1px solid var(--b);background:var(--bg);color:var(--text);border-radius:9px;padding:8px 11px;cursor:pointer}.nwm__button.primary{background:var(--primary);border-color:var(--primary);color:white}.nwm__button.danger{color:var(--danger)}.nwm__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}.nwm__card{border:1px solid var(--b);border-radius:12px;padding:14px;background:var(--bg)}.nwm__muted{color:var(--muted);font-size:.9rem}.nwm__badge{display:inline-flex;border-radius:999px;padding:3px 8px;font-size:.78rem;border:1px solid var(--b)}.nwm__badge.active{color:#067647}.nwm__badge.archive,.nwm__badge.inactive{color:#b54708}.nwm__modal{position:fixed;inset:0;background:rgba(2,6,23,.64);display:grid;place-items:center;padding:20px;z-index:80}.nwm__dialog{width:min(900px,100%);max-height:90vh;overflow:auto}.nwm__field{display:grid;gap:6px;margin-bottom:13px}.nwm__files{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}.nwm__file{border:1px solid var(--b);border-radius:12px;padding:12px}.nwm__preview{height:120px;display:grid;place-items:center;border-radius:9px;background:rgba(148,163,184,.12);font-size:2rem;margin-bottom:10px}.nwm__alert{padding:10px 12px;border-radius:9px;margin-bottom:12px}.nwm__alert.ok{background:#ecfdf3;color:#067647}.nwm__alert.error{background:#fef3f2;color:#b42318}.nwm__alert.warning{background:#fffbeb;color:#92400e;border:1px solid #f59e0b}.nwm__history{width:100%;border-collapse:collapse}.nwm__history th,.nwm__history td{border-bottom:1px solid var(--b);padding:9px;text-align:left;vertical-align:top}.nwm__pagination{margin-top:14px}@media(max-width:700px){.nwm__input,.nwm__select{width:100%;min-width:0}.nwm__toolbar>*{flex:1 1 100%}}
 </style>
 <section class="nwm__panel">
     <div class="nwm__head">
         <div><h1 style="margin:0">{{ $t('title') }}</h1><div class="nwm__muted">{{ $t('subtitle') }}</div></div>
-        @if($canCreate)<button class="nwm__button primary" wire:click="create">{{ $t('actions.create') }}</button>@endif
+        @if($ready && $canCreate)<button class="nwm__button primary" wire:click="create">{{ $t('actions.create') }}</button>@endif
     </div>
     @if($message)<div class="nwm__alert ok">{{ $message }}</div>@endif
     @if($errorMessage)<div class="nwm__alert error">{{ $errorMessage }}</div>@endif
+    @if(! $ready)
+        <div class="nwm__alert warning" role="alert">{{ $t('install') }}</div>
+    @else
     <div class="nwm__toolbar">
         <input class="nwm__input" wire:model.live.debounce.300ms="search" placeholder="{{ $t('fields.search') }}">
         <select class="nwm__select" wire:model.live="filter">
@@ -48,9 +51,10 @@
         @endforelse
     </div>
     <div class="nwm__pagination">{{ $albums->links() }}</div>
+    @endif
 </section>
 
-@if($editorOpen)
+@if($ready && $editorOpen)
 <div class="nwm__modal"><section class="nwm__dialog">
     <div class="nwm__head"><h2>{{ $editingId ? $t('actions.edit') : $t('actions.create') }}</h2><button class="nwm__button" wire:click="closeEditor">×</button></div>
     <div class="nwm__field"><label>{{ $t('fields.name') }}</label><input class="nwm__input" style="width:100%" wire:model="nama">@error('nama')<div class="nwm__alert error">{{ $message }}</div>@enderror</div>
@@ -62,7 +66,7 @@
 </section></div>
 @endif
 
-@if($filesOpen)
+@if($ready && $filesOpen)
 <div class="nwm__modal"><section class="nwm__dialog">
     <div class="nwm__head"><div><h2 style="margin:0">{{ $selectedAlbumName }}</h2><div class="nwm__muted">{{ $t('upload_help') }}</div></div><button class="nwm__button" wire:click="closeFiles">×</button></div>
     @if($canUpload && ! $selectedAlbumArchived)
@@ -91,7 +95,7 @@
 </section></div>
 @endif
 
-@if($historyOpen)
+@if($ready && $historyOpen)
 <div class="nwm__modal"><section class="nwm__dialog">
     <div class="nwm__head"><h2>{{ $t('history.title', ['name' => $historyTitle]) }}</h2><button class="nwm__button" wire:click="closeHistory">×</button></div>
     <table class="nwm__history"><thead><tr><th>{{ $t('history.field') }}</th><th>{{ $t('history.from') }}</th><th>{{ $t('history.to') }}</th><th>{{ $t('history.actor') }}</th><th>{{ $t('history.time') }}</th></tr></thead><tbody>
@@ -100,7 +104,7 @@
 </section></div>
 @endif
 
-@if($forceDeleteOpen)
+@if($ready && $forceDeleteOpen)
 <div class="nwm__modal"><section class="nwm__dialog">
     <h2>{{ $t('force_delete.title') }}</h2><div class="nwm__alert error">{{ $t('force_delete.warning') }}</div><p>{{ $t('force_delete.instruction', ['name' => $forceDeleteName]) }}</p>
     <div class="nwm__field"><label>{{ $t('force_delete.confirmation') }}</label><input class="nwm__input" style="width:100%" wire:model="forceDeleteConfirmation">@error('forceDeleteConfirmation')<div class="nwm__alert error">{{ $message }}</div>@enderror</div>
